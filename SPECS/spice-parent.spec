@@ -4,7 +4,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        15
-Release:        11.6%{?dist}
+Release:        11.9%{?dist}
 Summary:        Sonatype Spice Components
 
 License:        ASL 2.0
@@ -17,8 +17,8 @@ Patch0:         pom.patch
 
 BuildArch: noarch
 
-BuildRequires:  %{?scl_prefix}javapackages-tools
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}javapackages-tools
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}forge-parent
 
 %description
@@ -49,10 +49,20 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/%{pkg_name}
 %doc LICENSE-2.0.txt
 
 
 %changelog
+* Thu Jan 15 2015 Michal Srb <msrb@redhat.com> - 15-11.9
+- Fix directory ownership
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 15-11.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 15-11.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 15-11.6
 - Mass rebuild 2014-05-26
 
